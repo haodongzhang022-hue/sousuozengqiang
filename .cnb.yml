@@ -1,0 +1,16 @@
+# CNB 流水线：安装依赖 → 类型检查 → 测试 → 构建
+version: "1.0"
+
+stages:
+  - name: install
+    jobs:
+      - name: npm-install
+        steps:
+          - run: npm install
+
+  - name: test
+    jobs:
+      - name: unit-test
+        steps:
+          - run: npx tsc --noEmit
+          - run: npx vitest run

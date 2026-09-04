@@ -1,0 +1,10 @@
+# sousuozengqiang —— deepseek harness 插件装配补丁。
+#
+# 顶层包 package.json 通过 `dsh.bundle.patch` 指向本文件。
+# 将来打包为 dsh 插件时，通过 `dsh plugin add` 安装到 dsh profile。
+#
+# MVP 阶段本文件是预留：核心搜索增强逻辑已独立为纯函数库，
+# 可被任何 harness（deepseek / cnb / opencode）直接调用。
+- insert:
+    - id: sousuozengqiang-search
+      name: 'sousuozengqiang'
